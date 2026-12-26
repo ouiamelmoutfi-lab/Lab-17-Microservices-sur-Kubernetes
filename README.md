@@ -22,8 +22,12 @@ kubectl rollout undo deployment user-service -n microservices-lab
 
 > **Remarque :** Aucun cluster Kubernetes actif n'était configuré sur ce poste lors de la génération. Les étapes runtime (`kubectl apply`, DNS interne, scaling, self-healing, rolling update, rollback) nécessitent un cluster actif.
 
+**Figure 02 — Audit structurel complet des manifestes Kubernetes (PyYAML).**
+
+![Audit manifestes K8s](captures/02-audit-manifestes.png)
+
 ## Captures GitHub réelles
 
 **Page principale du dépôt GitHub.**
 
-![Dépôt GitHub](captures/02-github-repo.png)
+![Dépôt GitHub](captures/03-github-repo.png)
