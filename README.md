@@ -21,3 +21,9 @@ kubectl rollout undo deployment user-service -n microservices-lab
 ![Manifestes microservices K8s](captures/01-manifestes-microservices-k8s.png)
 
 > **Remarque :** Aucun cluster Kubernetes actif n'était configuré sur ce poste lors de la génération. Les étapes runtime (`kubectl apply`, DNS interne, scaling, self-healing, rolling update, rollback) nécessitent un cluster actif.
+
+## Captures GitHub réelles
+
+**Page principale du dépôt GitHub.**
+
+![Dépôt GitHub](captures/02-github-repo.png)
