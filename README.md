@@ -39,3 +39,17 @@ Réalisation complète et réelle du Lab 17 sur le cluster **Kubernetes `docker-
 **Figure 08 — Page principale du dépôt GitHub.**
 
 ![Dépôt GitHub Lab 17](captures/08-github-repo.png)
+
+## Vérification dans le navigateur (Kubernetes)
+
+**Figure 09 — `http://localhost:8097/api/users` dans le navigateur.**
+
+![Navigateur users K8s](captures/09-browser-users.png)
+
+**Figure 10 — `http://localhost:8098/api/products` dans le navigateur.**
+
+![Navigateur products K8s](captures/10-browser-products.png)
+
+**Figure 11 — `http://localhost:8099/api/orders` dans le navigateur.**
+
+![Navigateur orders K8s](captures/11-browser-orders.png)
