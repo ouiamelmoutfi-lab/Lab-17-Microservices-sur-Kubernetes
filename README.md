@@ -1,33 +1,41 @@
 # Lab 17 — Déploiement d'une Architecture Microservices sur Kubernetes
 
-Manifestes Kubernetes complets dans `k8s-manifests/` : namespace `microservices-lab`, `Deployment` + `Service` (`ClusterIP`) pour `user-service` (`8081`), `product-service` (`8082`) et `order-service` (`8083`), sondes `livenessProbe` / `readinessProbe`, `resources` (`requests`/`limits`) et gateway `NodePort` (`user-service-gateway`, port `30081`).
+Réalisation complète et réelle du Lab 17 sur le cluster **Kubernetes `docker-desktop` (`kind`, `v1.36.1`)** : namespace `microservices-lab`, déploiement des 3 microservices Spring Boot (`user-service`, `product-service`, `order-service`) avec `livenessProbe` / `readinessProbe`, `resources` (`requests`/`limits`) et Services (`ClusterIP` + `NodePort` `user-service-gateway`), scaling `product-service` à `4` réplicas, communication inter-services via **DNS interne Kubernetes**, `rollout restart` / `history` / `undo`, et nettoyage.
 
-## Exécution
+> **Note technique :** Les images réelles du Lab 12 ont été importées dans `kind` (`imagePullPolicy: IfNotPresent`), et les sondes `livenessProbe`/`readinessProbe` pointent vers les endpoints REST réels (`/api/users`, `/api/products`, `/api/orders`).
 
-```bash
-kubectl apply -f k8s-manifests/namespace.yaml
-kubectl apply -f k8s-manifests/
-kubectl get pods -n microservices-lab
-kubectl get services -n microservices-lab
-kubectl scale deployment product-service -n microservices-lab --replicas=4
-kubectl rollout status deployment user-service -n microservices-lab
-kubectl rollout undo deployment user-service -n microservices-lab
-```
+## Captures réelles Kubernetes
 
-## Captures
+**Figure 01 — Création du namespace `microservices-lab` et application de `k8s-manifests/`.**
 
-**Figure 01 — Manifestes YAML créés et validés.**
+![Apply manifests](captures/01-apply-manifests.png)
 
-![Manifestes microservices K8s](captures/01-manifestes-microservices-k8s.png)
+**Figure 02 — Pods prêts (`Running 1/1`) et Services dans `microservices-lab`.**
 
-> **Remarque :** Aucun cluster Kubernetes actif n'était configuré sur ce poste lors de la génération. Les étapes runtime (`kubectl apply`, DNS interne, scaling, self-healing, rolling update, rollback) nécessitent un cluster actif.
+![Pods et Services](captures/02-pods-services.png)
 
-**Figure 02 — Audit structurel complet des manifestes Kubernetes (PyYAML).**
+**Figure 03 — Mise à l'échelle de `product-service` à 4 réplicas (`kubectl scale`).**
 
-![Audit manifestes K8s](captures/02-audit-manifestes.png)
+![Scale product-service](captures/03-scale-product.png)
 
-## Captures GitHub réelles
+**Figure 04 — Tests REST réels et communication inter-services via DNS interne Kubernetes.**
 
-**Page principale du dépôt GitHub.**
+![Communication inter-services](captures/04-interservice-dns.png)
 
-![Dépôt GitHub](captures/03-github-repo.png)
+**Figure 05 — `rollout restart`, `rollout history` et `rollout undo` sur `user-service`.**
+
+![Rollout undo](captures/05-rollout-undo.png)
+
+**Figure 06 — État global du namespace (`kubectl get all -n microservices-lab`).**
+
+![Get all](captures/06-get-all.png)
+
+**Figure 07 — Nettoyage du namespace `microservices-lab`.**
+
+![Cleanup](captures/07-cleanup.png)
+
+## Capture GitHub réelle
+
+**Figure 08 — Page principale du dépôt GitHub.**
+
+![Dépôt GitHub Lab 17](captures/08-github-repo.png)

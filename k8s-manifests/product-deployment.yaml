@@ -18,17 +18,18 @@ spec:
       containers:
       - name: product-service
         image: ghcr.io/ouiamelmoutfi-lab/product-service:1.0
+        imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 8082
         livenessProbe:
           httpGet:
-            path: /actuator/health
+            path: /api/products
             port: 8082
           initialDelaySeconds: 30
           periodSeconds: 10
         readinessProbe:
           httpGet:
-            path: /actuator/health
+            path: /api/products
             port: 8082
           initialDelaySeconds: 15
           periodSeconds: 5
